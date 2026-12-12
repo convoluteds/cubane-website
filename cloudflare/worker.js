@@ -232,10 +232,3 @@ export default {
   return env.ASSETS.fetch(request);
  }
 };
-   }
-  }
-
-  return env.ASSETS.fetch(request);
- }
-};
-
