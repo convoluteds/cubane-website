@@ -13,7 +13,3 @@ binding = "DB"
 database_name = "cubane-db"
 database_id = "de7cd21a-0ae6-4f34-badf-18483ce84826"
 migrations_dir = "migrations"
-
-[[r2_buckets]]
-binding = "UPLOADS"
-bucket_name = "cubane-uploads"
