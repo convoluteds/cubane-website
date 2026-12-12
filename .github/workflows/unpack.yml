@@ -1,0 +1,29 @@
+
+name: Extract Cubane package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Extract website
+        run: |
+          unzip -q -o Cubane-Cloudflare-deploy.zip -d /tmp/cubane
+          cp -R /tmp/cubane/. .
+          rm Cubane-Cloudflare-deploy.zip
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Cubane website package" || echo "Nothing to commit"
+          git push
