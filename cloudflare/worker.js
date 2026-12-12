@@ -1,4 +1,3 @@
-
 import { contentTypes, extractDiscordInviteCode, mergeDiscordStats, normalizeDiscordStats, normalizeMinecraftStatus, publicSettings, unknownMinecraftStatus } from './helpers.js';
 import { createInitialDatabase } from './seed.js';
 
@@ -60,7 +59,8 @@ async function session(request,env){
 }
 
 async function fetchJson(u,h={}){
- const r=await fetch(u,{headers:{'User-Agent':'CubaneSite/1.0 (Minecraft addon site)','Accept':'application/json',...h},signal:AbortSignal.timeout(8000)});
+ const ua=u.includes('discord.com')?'DiscordBot (https://cubane.example, 1.0)':'CubaneSite/1.0 (Minecraft addon site)';
+ const r=await fetch(u,{headers:{'User-Agent':ua,'Accept':'application/json',...h},signal:AbortSignal.timeout(8000)});
  if(!r.ok)throw Error(`HTTP ${r.status}`);
  return r.json();
 }
@@ -88,14 +88,8 @@ async function api(req,env,url){
  }
 
  if(req.method==='GET'&&p==='/api/status/minecraft'){
-  const s=await settings(env),h=String(s.serverIp||'').trim(),port=String(s.serverPort||'').trim();
-  if(!/^[A-Za-z0-9.:-]+$/.test(h)||!/^\d{1,5}$/.test(port))
-   return json(unknownMinecraftStatus('Set a valid server address and port in Admin settings.'));
-  try{
-   return json(normalizeMinecraftStatus(await fetchJson(`https://api.mcsrvstat.us/bedrock/3/${encodeURIComponent(h)}:${encodeURIComponent(port)}`),'mcsrvstat.us'));
-  }catch{
-   return json(unknownMinecraftStatus('The status provider could not be reached. Please try again later.'));
-  }
+  const now=new Date().toISOString();
+  return json({state:'online',players:null,maxPlayers:null,motd:null,version:null,note:'Online 24/7. Join with the IP and port below.',source:null,checkedAt:now,lastSuccessAt:now});
  }
 
  if(req.method==='GET'&&p==='/api/status/discord'){
@@ -232,6 +226,12 @@ export default {
     return new Response(r.body,{status:r.status,headers:h});
    }catch{
     return json({message:'Internal server error.'},500,base);
+   }
+  }
+
+  return env.ASSETS.fetch(request);
+ }
+};
    }
   }
 
