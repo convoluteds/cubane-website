@@ -11,7 +11,7 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "cubane-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "de7cd21a-0ae6-4f34-badf-18483ce84826"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
