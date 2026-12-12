@@ -60,7 +60,7 @@ async function session(request,env){
 }
 
 async function fetchJson(u,h={}){
- const r=await fetch(u,{headers:h,signal:AbortSignal.timeout(8000)});
+ const r=await fetch(u,{headers:{'User-Agent':'CubaneSite/1.0 (Minecraft addon site)','Accept':'application/json',...h},signal:AbortSignal.timeout(8000)});
  if(!r.ok)throw Error(`HTTP ${r.status}`);
  return r.json();
 }
