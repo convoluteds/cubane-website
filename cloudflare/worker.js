@@ -33,7 +33,7 @@ async function settings(env){
  if(!seeded){
   for(const [type,items] of Object.entries(initial.content))
    for(const item of items)
-    await env.DB.prepare('INSERT OR IGNORE INTO content(type,id,data,sort) VALUES(?,?,?,?)').bind(type,item.id,JSON.stringify(item.data),item.sort).run();
+    await env.DB.prepare('INSERT OR IGNORE INTO content(type,id,data,sort) VALUES(?,?,?,?)').bind(type,`${type}-${item.sort}`,JSON.stringify(item.data),item.sort).run();
   await env.DB.prepare("INSERT OR IGNORE INTO meta(key,value) VALUES('seeded','1')").run();
  }
  return initial.settings;
@@ -238,3 +238,4 @@ export default {
   return env.ASSETS.fetch(request);
  }
 };
+
